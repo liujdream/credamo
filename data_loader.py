@@ -86,9 +86,11 @@ def get_multiple_choice_data(df: pd.DataFrame, question_key: str) -> pd.DataFram
 
             count = (col_data == 1).sum()
 
+            # Use Chinese label extracted from column pattern
+            option_cn = col_pattern.split("-")[-1] if "-" in col_pattern else col_pattern
             results.append({
-                "option": label,
-                "option_cn": col_pattern.split("-")[-1] if "-" in col_pattern else col_pattern,
+                "option": option_cn,  # Use Chinese label
+                "option_en": label,   # Keep English as backup
                 "count": count,
                 "percentage": count / total_respondents * 100 if total_respondents > 0 else 0
             })
@@ -176,8 +178,8 @@ def get_matrix_likert_data(df: pd.DataFrame, question_key: str) -> pd.DataFrame:
             dist = pd.Series(item_scores).value_counts().reindex([1, 2, 3, 4, 5], fill_value=0)
 
             results.append({
-                "item": item_en,
-                "item_cn": item_cn,
+                "item": item_cn,  # Use Chinese label
+                "item_en": item_en,
                 "mean": scores_array.mean(),
                 "std": scores_array.std(),
                 "n": len(scores_array),
@@ -190,8 +192,8 @@ def get_matrix_likert_data(df: pd.DataFrame, question_key: str) -> pd.DataFrame:
         else:
             # Item not found or no data
             results.append({
-                "item": item_en,
-                "item_cn": item_cn,
+                "item": item_cn,  # Use Chinese label
+                "item_en": item_en,
                 "mean": 0,
                 "std": 0,
                 "n": 0,
@@ -268,9 +270,10 @@ def check_data_quality(df: pd.DataFrame) -> Dict:
     """
     total = len(df)
 
-    # Check completion rate
+    # Check completion rate (exclude open-ended text columns)
     survey_cols = [c for c in df.columns if c not in df.columns[:17]]
-    completion_rates = df[survey_cols].notna().sum() / total * 100
+    core_cols = [c for c in survey_cols if "文本" not in c and "开放式" not in c]
+    completion_rates = df[core_cols].notna().sum() / total * 100
 
     # Check response time (if available)
     time_col = "作答总时长(秒)"

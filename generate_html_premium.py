@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate a stunning, professional HTML report for survey analysis.
-Features: Modern glassmorphism, smooth animations, beautiful typography,
-and engaging data storytelling.
+使用中文显示所有内容
 """
 
 import base64
@@ -20,114 +19,114 @@ def image_to_base64(image_path: str) -> str:
 def generate_html_report():
     sections = {
         "summary": {
-            "title": "Executive Summary",
+            "title": "摘要总览",
             "icon": "📊",
             "color": "#4F46E5",
             "gradient": "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
-            "charts": [("00_data_quality_summary.png", "Data Quality")],
+            "charts": [("00_data_quality_summary.png", "数据质量概览")],
             "stats": [
-                {"value": "200", "label": "Responses", "icon": "👥"},
-                {"value": "96.6%", "label": "Completion", "icon": "✅"},
-                {"value": "5.2m", "label": "Avg Time", "icon": "⏱️"},
-                {"value": "4.72", "label": "Top Score", "icon": "⭐"},
+                {"value": "200", "label": "总问卷数", "icon": "👥"},
+                {"value": "96.6%", "label": "完成率", "icon": "✅"},
+                {"value": "5.2分钟", "label": "平均用时", "icon": "⏱️"},
+                {"value": "4.72", "label": "最高评分", "icon": "⭐"},
             ],
             "highlights": [
-                {"type": "success", "title": "Top Activity", "value": "Village Hakka Food Experience", "score": "4.72/5"},
-                {"type": "warning", "title": "Top Concern", "value": "Over-commercialization", "score": "56%"},
-                {"type": "info", "title": "Top Priority", "value": "Authentic Experience", "score": "80%"},
+                {"type": "success", "title": "最受欢迎活动", "value": "围村客家美食体验", "score": "4.72/5"},
+                {"type": "warning", "title": "最大担忧", "value": "过度商业化", "score": "56%"},
+                {"type": "info", "title": "最重要因素", "value": "体验真实性", "score": "80%"},
             ]
         },
         "demographics": {
-            "title": "Demographics",
+            "title": "人口统计",
             "icon": "👥",
             "color": "#EC4899",
             "gradient": "linear-gradient(135deg, #EC4899 0%, #F472B6 100%)",
             "charts": [
-                ("01_demographics_overview.png", "Overview"),
-                ("01_a_gender.png", "Gender"),
-                ("01_b_age.png", "Age"),
-                ("01_c_education.png", "Education"),
-                ("01_d_hk_travel_frequency.png", "Travel Frequency"),
+                ("01_demographics_overview.png", "人口统计概览"),
+                ("01_a_gender.png", "性别分布"),
+                ("01_b_age.png", "年龄分布"),
+                ("01_c_education.png", "教育程度"),
+                ("01_d_hk_travel_frequency.png", "访港频率"),
             ],
             "stats": [
-                {"value": "58%", "label": "Female", "icon": "♀️"},
-                {"value": "46.5%", "label": "Age 25-34", "icon": "🎂"},
-                {"value": "76.5%", "label": "College+", "icon": "🎓"},
-                {"value": "61%", "label": "Visit HK 1x/yr", "icon": "✈️"},
+                {"value": "58%", "label": "女性", "icon": "♀️"},
+                {"value": "46.5%", "label": "25-34岁", "icon": "🎂"},
+                {"value": "76.5%", "label": "大专以上", "icon": "🎓"},
+                {"value": "61%", "label": "每年访港1次", "icon": "✈️"},
             ],
             "highlights": []
         },
         "awareness": {
-            "title": "Awareness",
+            "title": "目的地认知",
             "icon": "🔍",
             "color": "#F59E0B",
             "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%)",
             "charts": [
-                ("02_awareness_level.png", "Awareness Level"),
-                ("02_info_channels.png", "Information Channels"),
+                ("02_awareness_level.png", "吉澳认知程度"),
+                ("02_info_channels.png", "信息获取渠道"),
             ],
             "stats": [
-                {"value": "63.5%", "label": "Heard, don't know well", "icon": "🤔"},
-                {"value": "77%", "label": "Via Social Media", "icon": "📱"},
-                {"value": "70%", "label": "Via Travel Sites", "icon": "🌐"},
-                {"value": "16%", "label": "Never Heard", "icon": "❓"},
+                {"value": "63.5%", "label": "听说过但不太了解", "icon": "🤔"},
+                {"value": "77%", "label": "通过社交媒体", "icon": "📱"},
+                {"value": "70%", "label": "通过旅游网站", "icon": "🌐"},
+                {"value": "16%", "label": "从未听说过", "icon": "❓"},
             ],
             "highlights": []
         },
         "interests": {
-            "title": "Activity Interests",
+            "title": "活动兴趣",
             "icon": "⭐",
             "color": "#059669",
             "gradient": "linear-gradient(135deg, #059669 0%, #34D399 100%)",
             "charts": [
-                ("03_immersive_experiences_ranked.png", "Experience Rankings"),
-                ("03_immersive_experiences_distribution.png", "Full Distribution"),
-                ("03_food_carnival_interest.png", "Food Carnival"),
-                ("03_cultural_activity_interest.png", "Cultural Activities"),
-                ("03_activity_duration.png", "Preferred Duration"),
-                ("03_island_hopping_interest.png", "Island Hopping"),
+                ("03_immersive_experiences_ranked.png", "沉浸式体验排名"),
+                ("03_immersive_experiences_distribution.png", "体验兴趣分布"),
+                ("03_food_carnival_interest.png", "美食嘉年华兴趣"),
+                ("03_cultural_activity_interest.png", "文化活动兴趣"),
+                ("03_activity_duration.png", "偏好活动时长"),
+                ("03_island_hopping_interest.png", "跳岛游兴趣"),
             ],
             "stats": [
-                {"value": "4.72", "label": "Food Experience", "icon": "🍜"},
-                {"value": "4.46", "label": "Cultural Activities", "icon": "🎭"},
-                {"value": "4.45", "label": "Island Hopping", "icon": "🚤"},
-                {"value": "40.5%", "label": "Prefer 3 Days", "icon": "📅"},
+                {"value": "4.72", "label": "美食体验", "icon": "🍜"},
+                {"value": "4.46", "label": "文化活动", "icon": "🎭"},
+                {"value": "4.45", "label": "跳岛游", "icon": "🚤"},
+                {"value": "40.5%", "label": "偏好3天", "icon": "📅"},
             ],
             "highlights": [
-                {"type": "success", "title": "#1 Activity", "value": "Village Hakka Food", "score": "4.72"},
-                {"type": "success", "title": "#2 Activity", "value": "Costume Check-in", "score": "4.41"},
-                {"type": "success", "title": "#3 Activity", "value": "Eco Nature Tour", "score": "4.39"},
+                {"type": "success", "title": "第1名", "value": "围村客家美食体验", "score": "4.72"},
+                {"type": "success", "title": "第2名", "value": "客家服饰打卡", "score": "4.41"},
+                {"type": "success", "title": "第3名", "value": "生态自然探索", "score": "4.39"},
             ]
         },
         "concerns": {
-            "title": "Priorities & Concerns",
+            "title": "关注与顾虑",
             "icon": "⚠️",
             "color": "#DC2626",
             "gradient": "linear-gradient(135deg, #DC2626 0%, #F87171 100%)",
             "charts": [
-                ("04_tourism_priorities.png", "Priorities"),
-                ("04_concerns.png", "Concerns"),
-                ("04_willingness_to_pay.png", "Willingness to Pay"),
+                ("04_tourism_priorities.png", "旅游优先考虑因素"),
+                ("04_concerns.png", "主要顾虑"),
+                ("04_willingness_to_pay.png", "付费意愿"),
             ],
             "stats": [
-                {"value": "80%", "label": "Want Authenticity", "icon": "💎"},
-                {"value": "56%", "label": "Fear Commercialization", "icon": "🏪"},
-                {"value": "60%", "label": "Pay HKD 100-300", "icon": "💵"},
-                {"value": "75.5%", "label": "Value Transport", "icon": "🚌"},
+                {"value": "80%", "label": "重视真实性", "icon": "💎"},
+                {"value": "56%", "label": "担心商业化", "icon": "🏪"},
+                {"value": "60%", "label": "愿付100-300港元", "icon": "💵"},
+                {"value": "75.5%", "label": "重视交通", "icon": "🚌"},
             ],
             "highlights": []
         },
         "pretrip": {
-            "title": "Pre-trip Needs",
+            "title": "行前需求",
             "icon": "📋",
             "color": "#7C3AED",
             "gradient": "linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)",
-            "charts": [("05_guide_content.png", "Guide Content Preferences")],
+            "charts": [("05_guide_content.png", "旅游指南内容偏好")],
             "stats": [
-                {"value": "93.5%", "label": "Food Recommendations", "icon": "🍽️"},
-                {"value": "78.5%", "label": "Route Planning", "icon": "🗺️"},
-                {"value": "73%", "label": "Cultural History", "icon": "📚"},
-                {"value": "64%", "label": "Local Etiquette", "icon": "🙏"},
+                {"value": "93.5%", "label": "美食推荐", "icon": "🍽️"},
+                {"value": "78.5%", "label": "路线规划", "icon": "🗺️"},
+                {"value": "73%", "label": "文化历史", "icon": "📚"},
+                {"value": "64%", "label": "当地礼仪", "icon": "🙏"},
             ],
             "highlights": []
         },
@@ -184,12 +183,12 @@ def generate_html_report():
         </div>'''
 
     html = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kat O Sustainable Tourism Survey Report</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>吉澳可持续旅游问卷调查分析报告</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {{
             --primary: #4F46E5;
@@ -210,7 +209,7 @@ def generate_html_report():
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 
         body {{
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
@@ -268,7 +267,7 @@ def generate_html_report():
 
         .tab-btn {{
             flex: 1;
-            min-width: 120px;
+            min-width: 100px;
             padding: 0.875rem 1rem;
             border: none;
             background: transparent;
@@ -316,7 +315,7 @@ def generate_html_report():
         /* Stats Grid */
         .stats-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
             gap: 1rem;
             margin-bottom: 2rem;
         }}
@@ -332,7 +331,7 @@ def generate_html_report():
         }}
         .stat-card:hover {{ transform: translateY(-4px); box-shadow: var(--shadow-lg); }}
         .stat-icon {{ font-size: 2rem; margin-bottom: 0.5rem; }}
-        .stat-value {{ font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1; }}
+        .stat-value {{ font-size: 1.75rem; font-weight: 800; color: var(--primary); line-height: 1; }}
         .stat-label {{ font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem; font-weight: 500; }}
 
         /* Highlights */
@@ -362,7 +361,7 @@ def generate_html_report():
         /* Charts Grid */
         .charts-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
             gap: 1.5rem;
             margin-bottom: 2rem;
         }}
@@ -464,7 +463,7 @@ def generate_html_report():
         @media (max-width: 768px) {{
             .header h1 {{ font-size: 1.75rem; }}
             .tabs {{ flex-wrap: nowrap; margin: -1.5rem 0.5rem 1.5rem; }}
-            .tab-btn {{ min-width: 80px; padding: 0.75rem 0.5rem; }}
+            .tab-btn {{ min-width: 70px; padding: 0.75rem 0.5rem; }}
             .tab-label {{ display: none; }}
             .charts-grid {{ grid-template-columns: 1fr; }}
             .section-header {{ padding: 1rem; }}
@@ -475,10 +474,10 @@ def generate_html_report():
 <body>
     <header class="header">
         <div class="header-content">
-            <h1>🏝️ Kat O Sustainable Tourism</h1>
-            <p>Survey Analysis Report | 吉澳可持续旅游问卷调查分析</p>
+            <h1>🏝️ 吉澳可持续旅游问卷调查</h1>
+            <p>数据分析报告 | Kat O Sustainable Tourism Survey</p>
             <div class="header-badge">
-                <span>📊</span> <span>200 Responses</span> <span>•</span> <span>96.6% Completion</span>
+                <span>📊</span> <span>200份问卷</span> <span>•</span> <span>96.6%完成率</span>
             </div>
         </div>
     </header>
@@ -490,11 +489,11 @@ def generate_html_report():
 
     <footer class="footer">
         <div class="footer-stats">
-            <div class="footer-stat"><span>📊</span> 18 Visualizations</div>
-            <div class="footer-stat"><span>✨</span> Premium Analysis</div>
+            <div class="footer-stat"><span>📊</span> 18张可视化图表</div>
+            <div class="footer-stat"><span>✨</span> 专业数据分析</div>
             <div class="footer-stat"><span>🐍</span> Python + Matplotlib</div>
         </div>
-        <p>Generated with care for better insights</p>
+        <p>用心分析，洞察数据价值</p>
     </footer>
 
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -533,8 +532,8 @@ def generate_html_report():
     with open(REPORT_FILE, 'w', encoding='utf-8') as f:
         f.write(html)
 
-    print(f"Premium report generated: {REPORT_FILE}")
-    print(f"File size: {REPORT_FILE.stat().st_size / 1024 / 1024:.2f} MB")
+    print(f"中文报告已生成: {REPORT_FILE}")
+    print(f"文件大小: {REPORT_FILE.stat().st_size / 1024 / 1024:.2f} MB")
     return REPORT_FILE
 
 

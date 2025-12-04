@@ -88,7 +88,7 @@ plt.rcParams['grid.color'] = COLORS['border']
 plt.rcParams['grid.alpha'] = 0.5
 
 
-def add_watermark(fig, text="Survey Analysis Report"):
+def add_watermark(fig, text="问卷分析报告"):
     """Add subtle watermark to figure."""
     fig.text(0.99, 0.01, text, fontsize=8, color=COLORS['text_muted'],
              ha='right', va='bottom', alpha=0.5, fontfamily=CHINESE_FONT)
@@ -223,11 +223,11 @@ def plot_donut(data: pd.Series, title: str, colors: List[str] = None,
     center_circle = plt.Circle((0, 0), 0.35, fc='white', ec=COLORS['border'], linewidth=1)
     ax.add_patch(center_circle)
 
-    # Center statistics
+    # Center statistics (Chinese label)
     total = int(data.sum())
     ax.text(0, 0.08, f'{total:,}', ha='center', va='center',
             fontsize=32, fontweight='bold', color=COLORS['text'], fontfamily=CHINESE_FONT)
-    ax.text(0, -0.12, 'responses', ha='center', va='center',
+    ax.text(0, -0.12, '份回答', ha='center', va='center',
             fontsize=10, color=COLORS['text_muted'], fontfamily=CHINESE_FONT)
 
     # Premium legend with values
@@ -293,9 +293,9 @@ def plot_likert_bar(distribution: pd.Series, mean: float, title: str,
     ax.set_ylim(-0.4, 0.8)
     ax.set_yticks([])
 
-    # X-axis styling
-    ax.set_xlabel("Response Distribution (%)", fontsize=10,
-                 color=COLORS['text_secondary'], labelpad=8)
+    # X-axis styling (Chinese label)
+    ax.set_xlabel("回答分布 (%)", fontsize=10,
+                 color=COLORS['text_secondary'], labelpad=8, fontfamily=CHINESE_FONT)
     ax.set_title(title, fontsize=14, fontweight='bold', pad=15,
                 color=COLORS['text'], fontfamily=CHINESE_FONT, loc='left')
 
@@ -305,8 +305,8 @@ def plot_likert_bar(distribution: pd.Series, mean: float, title: str,
 
     ax.tick_params(axis='x', colors=COLORS['text_muted'], length=0)
 
-    # Compact legend below chart
-    legend_labels = ['1-Not Interested', '2-Low', '3-Neutral', '4-High', '5-Very Interested']
+    # Compact legend below chart (Chinese labels)
+    legend_labels = ['1分-完全没兴趣', '2分-不太感兴趣', '3分-一般', '4分-感兴趣', '5分-非常感兴趣']
     legend_patches = [mpatches.Patch(color=LIKERT_COLORS[i], label=legend_labels[i])
                       for i in range(5)]
     legend = ax.legend(handles=legend_patches, loc='upper center',
@@ -361,7 +361,7 @@ def plot_matrix_heatmap(data: pd.DataFrame, title: str,
                fontweight='bold', color='white', fontfamily=CHINESE_FONT, zorder=4)
 
     ax.set_xlim(0, 5.2)
-    ax.set_xlabel("Mean Interest Score", fontsize=11, color=COLORS['text_secondary'], labelpad=10)
+    ax.set_xlabel("平均兴趣分数", fontsize=11, color=COLORS['text_secondary'], labelpad=10, fontfamily=CHINESE_FONT)
     ax.set_title(title, fontsize=15, fontweight='bold', pad=15,
                 color=COLORS['text'], fontfamily=CHINESE_FONT, loc='left')
 
@@ -369,11 +369,11 @@ def plot_matrix_heatmap(data: pd.DataFrame, title: str,
     ax.axvline(3, color=COLORS['border'], linestyle='--', alpha=0.7, linewidth=1, zorder=1)
     ax.axvline(4, color=COLORS['border'], linestyle='--', alpha=0.7, linewidth=1, zorder=1)
 
-    # Annotations for reference
-    ax.text(3, len(data_sorted) + 0.3, 'Neutral', fontsize=8, color=COLORS['text_muted'],
-           ha='center', style='italic')
-    ax.text(4, len(data_sorted) + 0.3, 'Interested', fontsize=8, color=COLORS['text_muted'],
-           ha='center', style='italic')
+    # Annotations for reference (Chinese)
+    ax.text(3, len(data_sorted) + 0.3, '一般', fontsize=8, color=COLORS['text_muted'],
+           ha='center', style='italic', fontfamily=CHINESE_FONT)
+    ax.text(4, len(data_sorted) + 0.3, '感兴趣', fontsize=8, color=COLORS['text_muted'],
+           ha='center', style='italic', fontfamily=CHINESE_FONT)
 
     # Clean spines
     ax.spines['top'].set_visible(False)
@@ -433,14 +433,14 @@ def plot_matrix_stacked(data: pd.DataFrame, title: str,
     ax.set_yticks(y_pos)
     ax.set_yticklabels(data_sorted['item'], fontsize=10, fontfamily=CHINESE_FONT,
                        color=COLORS['text'])
-    ax.set_xlabel("Response Distribution (%)", fontsize=11,
-                 color=COLORS['text_secondary'], labelpad=10)
+    ax.set_xlabel("回答分布 (%)", fontsize=11,
+                 color=COLORS['text_secondary'], labelpad=10, fontfamily=CHINESE_FONT)
     ax.set_xlim(0, 110)
     ax.set_title(title, fontsize=15, fontweight='bold', pad=15,
                 color=COLORS['text'], fontfamily=CHINESE_FONT, loc='left')
 
-    # Legend
-    legend_labels = ['Not Interested', 'Low Interest', 'Neutral', 'Interested', 'Very Interested']
+    # Legend (Chinese labels)
+    legend_labels = ['完全没兴趣', '不太感兴趣', '一般', '感兴趣', '非常感兴趣']
     legend_patches = [mpatches.Patch(color=LIKERT_COLORS[i], label=legend_labels[i])
                       for i in range(5)]
     ax.legend(handles=legend_patches, loc='upper center',
@@ -503,7 +503,7 @@ def plot_multiple_choice(data: pd.DataFrame, title: str,
                    fontweight='medium', color=COLORS['text_secondary'], fontfamily=CHINESE_FONT)
 
     ax.set_xlim(0, max_pct * 1.2)
-    ax.set_xlabel("Selection Rate (%)", fontsize=11, color=COLORS['text_secondary'], labelpad=10)
+    ax.set_xlabel("选择率 (%)", fontsize=11, color=COLORS['text_secondary'], labelpad=10, fontfamily=CHINESE_FONT)
     ax.set_title(title, fontsize=15, fontweight='bold', pad=15,
                 color=COLORS['text'], fontfamily=CHINESE_FONT, loc='left')
 
@@ -532,10 +532,10 @@ def plot_demographics_grid(demo_data: Dict[str, pd.Series],
     axes = axes.flatten()
 
     titles = {
-        'gender': 'Gender',
-        'age': 'Age Group',
-        'education': 'Education',
-        'hk_travel_frequency': 'HK Visit Frequency'
+        'gender': '性别',
+        'age': '年龄段',
+        'education': '学历',
+        'hk_travel_frequency': '每年赴港次数'
     }
 
     color_sets = [
@@ -580,7 +580,7 @@ def plot_demographics_grid(demo_data: Dict[str, pd.Series],
         ax.set_title(titles.get(key, key), fontweight='bold', fontsize=12,
                     color=COLORS['text'], pad=10, fontfamily=CHINESE_FONT)
 
-    fig.suptitle("Respondent Demographics", fontsize=16, fontweight='bold',
+    fig.suptitle("受访者人口统计", fontsize=16, fontweight='bold',
                 y=0.98, color=COLORS['text'], fontfamily=CHINESE_FONT)
 
     plt.tight_layout(rect=[0, 0, 1, 0.96])
@@ -608,10 +608,10 @@ def plot_summary_table(stats: Dict, title: str,
             else:
                 table_data.append([label, f"{value:,}" if isinstance(value, int) else str(value)])
 
-    # Create table
+    # Create table (Chinese headers)
     table = ax.table(
         cellText=table_data,
-        colLabels=['Metric', 'Value'],
+        colLabels=['指标', '数值'],
         loc='center',
         cellLoc='left',
         colWidths=[0.55, 0.35]

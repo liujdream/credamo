@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate a mobile-optimized HTML report for survey analysis.
-Designed for easy viewing on phones and tablets.
+移动端优化版本，全部使用中文
 """
 
 import base64
@@ -19,104 +19,104 @@ def image_to_base64(image_path: str) -> str:
 def generate_html_report():
     sections = {
         "summary": {
-            "title": "Summary",
+            "title": "摘要",
             "icon": "📊",
             "color": "#4F46E5",
-            "charts": [("00_data_quality_summary.png", "Data Quality")],
+            "charts": [("00_data_quality_summary.png", "数据质量")],
             "stats": [
-                {"value": "200", "label": "Responses", "icon": "👥"},
-                {"value": "96.6%", "label": "Completion", "icon": "✅"},
-                {"value": "5.2m", "label": "Avg Time", "icon": "⏱️"},
-                {"value": "4.72", "label": "Top Score", "icon": "⭐"},
+                {"value": "200", "label": "问卷数", "icon": "👥"},
+                {"value": "96.6%", "label": "完成率", "icon": "✅"},
+                {"value": "5.2分钟", "label": "平均用时", "icon": "⏱️"},
+                {"value": "4.72", "label": "最高分", "icon": "⭐"},
             ],
             "insights": [
-                {"icon": "🏆", "title": "Top Activity", "text": "Village Hakka Food Experience", "badge": "4.72/5", "type": "success"},
-                {"icon": "⚠️", "title": "Top Concern", "text": "Over-commercialization", "badge": "56%", "type": "warning"},
-                {"icon": "💎", "title": "Top Priority", "text": "Authentic Experience", "badge": "80%", "type": "info"},
+                {"icon": "🏆", "title": "最受欢迎", "text": "围村客家美食体验", "badge": "4.72/5", "type": "success"},
+                {"icon": "⚠️", "title": "最大担忧", "text": "过度商业化", "badge": "56%", "type": "warning"},
+                {"icon": "💎", "title": "最重要", "text": "体验真实性", "badge": "80%", "type": "info"},
             ]
         },
         "demo": {
-            "title": "Demographics",
+            "title": "人口统计",
             "icon": "👥",
             "color": "#EC4899",
             "charts": [
-                ("01_demographics_overview.png", "Overview"),
-                ("01_a_gender.png", "Gender"),
-                ("01_b_age.png", "Age"),
+                ("01_demographics_overview.png", "概览"),
+                ("01_a_gender.png", "性别"),
+                ("01_b_age.png", "年龄"),
             ],
             "stats": [
-                {"value": "58%", "label": "Female", "icon": "♀️"},
-                {"value": "46.5%", "label": "Age 25-34", "icon": "🎂"},
-                {"value": "76.5%", "label": "College+", "icon": "🎓"},
-                {"value": "61%", "label": "1x HK/yr", "icon": "✈️"},
+                {"value": "58%", "label": "女性", "icon": "♀️"},
+                {"value": "46.5%", "label": "25-34岁", "icon": "🎂"},
+                {"value": "76.5%", "label": "大专+", "icon": "🎓"},
+                {"value": "61%", "label": "年访港1次", "icon": "✈️"},
             ],
             "insights": []
         },
         "aware": {
-            "title": "Awareness",
+            "title": "认知度",
             "icon": "🔍",
             "color": "#F59E0B",
             "charts": [
-                ("02_awareness_level.png", "Awareness Level"),
-                ("02_info_channels.png", "Info Channels"),
+                ("02_awareness_level.png", "认知程度"),
+                ("02_info_channels.png", "信息渠道"),
             ],
             "stats": [
-                {"value": "63.5%", "label": "Heard of it", "icon": "🤔"},
-                {"value": "77%", "label": "Social Media", "icon": "📱"},
-                {"value": "70%", "label": "Travel Sites", "icon": "🌐"},
-                {"value": "16%", "label": "Never Heard", "icon": "❓"},
+                {"value": "63.5%", "label": "听说过", "icon": "🤔"},
+                {"value": "77%", "label": "社交媒体", "icon": "📱"},
+                {"value": "70%", "label": "旅游网站", "icon": "🌐"},
+                {"value": "16%", "label": "没听过", "icon": "❓"},
             ],
             "insights": []
         },
         "interest": {
-            "title": "Interests",
+            "title": "兴趣",
             "icon": "⭐",
             "color": "#059669",
             "charts": [
-                ("03_immersive_experiences_ranked.png", "Rankings"),
-                ("03_food_carnival_interest.png", "Food Carnival"),
-                ("03_cultural_activity_interest.png", "Cultural"),
-                ("03_activity_duration.png", "Duration"),
+                ("03_immersive_experiences_ranked.png", "体验排名"),
+                ("03_food_carnival_interest.png", "美食嘉年华"),
+                ("03_cultural_activity_interest.png", "文化活动"),
+                ("03_activity_duration.png", "活动时长"),
             ],
             "stats": [
-                {"value": "4.72", "label": "Food Exp", "icon": "🍜"},
-                {"value": "4.46", "label": "Cultural", "icon": "🎭"},
-                {"value": "4.45", "label": "Island Hop", "icon": "🚤"},
-                {"value": "40.5%", "label": "3 Days", "icon": "📅"},
+                {"value": "4.72", "label": "美食体验", "icon": "🍜"},
+                {"value": "4.46", "label": "文化活动", "icon": "🎭"},
+                {"value": "4.45", "label": "跳岛游", "icon": "🚤"},
+                {"value": "40.5%", "label": "偏好3天", "icon": "📅"},
             ],
             "insights": [
-                {"icon": "🥇", "title": "#1", "text": "Village Hakka Food", "badge": "4.72", "type": "success"},
-                {"icon": "🥈", "title": "#2", "text": "Costume Check-in", "badge": "4.41", "type": "success"},
-                {"icon": "🥉", "title": "#3", "text": "Eco Nature Tour", "badge": "4.39", "type": "success"},
+                {"icon": "🥇", "title": "第1名", "text": "围村客家美食", "badge": "4.72", "type": "success"},
+                {"icon": "🥈", "title": "第2名", "text": "客家服饰打卡", "badge": "4.41", "type": "success"},
+                {"icon": "🥉", "title": "第3名", "text": "生态自然探索", "badge": "4.39", "type": "success"},
             ]
         },
         "concern": {
-            "title": "Concerns",
+            "title": "顾虑",
             "icon": "⚠️",
             "color": "#DC2626",
             "charts": [
-                ("04_tourism_priorities.png", "Priorities"),
-                ("04_concerns.png", "Concerns"),
-                ("04_willingness_to_pay.png", "Pay"),
+                ("04_tourism_priorities.png", "优先因素"),
+                ("04_concerns.png", "主要顾虑"),
+                ("04_willingness_to_pay.png", "付费意愿"),
             ],
             "stats": [
-                {"value": "80%", "label": "Authentic", "icon": "💎"},
-                {"value": "56%", "label": "Commercial", "icon": "🏪"},
-                {"value": "60%", "label": "100-300 HKD", "icon": "💵"},
-                {"value": "75.5%", "label": "Transport", "icon": "🚌"},
+                {"value": "80%", "label": "真实性", "icon": "💎"},
+                {"value": "56%", "label": "商业化", "icon": "🏪"},
+                {"value": "60%", "label": "100-300元", "icon": "💵"},
+                {"value": "75.5%", "label": "交通", "icon": "🚌"},
             ],
             "insights": []
         },
         "pretrip": {
-            "title": "Pre-trip",
+            "title": "行前",
             "icon": "📋",
             "color": "#7C3AED",
-            "charts": [("05_guide_content.png", "Guide Content")],
+            "charts": [("05_guide_content.png", "指南内容")],
             "stats": [
-                {"value": "93.5%", "label": "Food Recs", "icon": "🍽️"},
-                {"value": "78.5%", "label": "Routes", "icon": "🗺️"},
-                {"value": "73%", "label": "History", "icon": "📚"},
-                {"value": "64%", "label": "Etiquette", "icon": "🙏"},
+                {"value": "93.5%", "label": "美食推荐", "icon": "🍽️"},
+                {"value": "78.5%", "label": "路线规划", "icon": "🗺️"},
+                {"value": "73%", "label": "文化历史", "icon": "📚"},
+                {"value": "64%", "label": "当地礼仪", "icon": "🙏"},
             ],
             "insights": []
         },
@@ -176,22 +176,22 @@ def generate_html_report():
             <div class="charts-scroll">
                 <div class="charts-container">{charts_html}</div>
             </div>
-            <div class="scroll-hint">← Swipe to see more charts →</div>
+            <div class="scroll-hint">← 滑动查看更多图表 →</div>
         </section>'''
 
     html = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>Kat O Survey Report</title>
+    <title>吉澳问卷调查报告</title>
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
 
         html, body {{
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
             background: #f5f5f7;
             color: #1d1d1f;
             overflow-x: hidden;
@@ -285,7 +285,7 @@ def generate_html_report():
         .insight-item.info {{ background: #eef2ff; }}
         .insight-icon {{ font-size: 24px; flex-shrink: 0; }}
         .insight-content {{ flex: 1; min-width: 0; }}
-        .insight-title {{ font-size: 11px; color: #6b7280; font-weight: 600; text-transform: uppercase; }}
+        .insight-title {{ font-size: 11px; color: #6b7280; font-weight: 600; }}
         .insight-text {{ font-size: 14px; font-weight: 600; color: #1d1d1f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
         .insight-badge {{
             background: #059669;
@@ -431,7 +431,7 @@ def generate_html_report():
 </head>
 <body>
     <div class="top-bar">
-        <h1>🏝️ Kat O Survey Report</h1>
+        <h1>🏝️ 吉澳问卷调查报告</h1>
     </div>
 
     <main class="main">
@@ -473,8 +473,8 @@ def generate_html_report():
     with open(REPORT_FILE, 'w', encoding='utf-8') as f:
         f.write(html)
 
-    print(f"Mobile report generated: {REPORT_FILE}")
-    print(f"File size: {REPORT_FILE.stat().st_size / 1024 / 1024:.2f} MB")
+    print(f"移动端中文报告已生成: {REPORT_FILE}")
+    print(f"文件大小: {REPORT_FILE.stat().st_size / 1024 / 1024:.2f} MB")
     return REPORT_FILE
 
 

@@ -53,11 +53,11 @@ def analyze_awareness(df: pd.DataFrame, output_dir: str):
     print("\n[Awareness]")
 
     awareness_data = get_single_choice_data(df, "awareness")
-    fig = plot_donut(awareness_data, "Awareness of Kat O (吉澳)")
+    fig = plot_donut(awareness_data, "是否听说过吉澳")
     save_figure(fig, "02_awareness_level", output_dir)
 
     channels_data = get_multiple_choice_data(df, "info_channels")
-    fig = plot_multiple_choice(channels_data, "How Did You Learn About Kat O?")
+    fig = plot_multiple_choice(channels_data, "通过哪些渠道了解吉澳？")
     save_figure(fig, "02_info_channels", output_dir)
 
 
@@ -67,28 +67,28 @@ def analyze_activity_interests(df: pd.DataFrame, output_dir: str):
 
     food_data = get_likert_data(df, "food_carnival_interest")
     fig = plot_likert_bar(food_data['distribution'], food_data['mean'],
-                          "Interest in Village Food Carnival")
+                          "乡村美食嘉年华参与意愿")
     save_figure(fig, "03_food_carnival_interest", output_dir)
 
     cultural_data = get_likert_data(df, "cultural_activity_interest")
     fig = plot_likert_bar(cultural_data['distribution'], cultural_data['mean'],
-                          "Interest in Cultural Interactive Activities")
+                          "创意文化互动活动参与意愿")
     save_figure(fig, "03_cultural_activity_interest", output_dir)
 
     duration_data = get_single_choice_data(df, "activity_duration")
-    fig = plot_horizontal_bar(duration_data, "Preferred Duration for Culture+Food Activities")
+    fig = plot_horizontal_bar(duration_data, "文化+美食活动的理想持续时间")
     save_figure(fig, "03_activity_duration", output_dir)
 
     matrix_data = get_matrix_likert_data(df, "immersive_experiences")
-    fig = plot_matrix_heatmap(matrix_data, "Interest in Immersive Experiences")
+    fig = plot_matrix_heatmap(matrix_data, "沉浸式体验活动兴趣")
     save_figure(fig, "03_immersive_experiences_ranked", output_dir)
 
-    fig = plot_matrix_stacked(matrix_data, "Immersive Experiences - Distribution")
+    fig = plot_matrix_stacked(matrix_data, "沉浸式体验活动 - 分布")
     save_figure(fig, "03_immersive_experiences_distribution", output_dir)
 
     island_data = get_likert_data(df, "island_hopping_interest")
     fig = plot_likert_bar(island_data['distribution'], island_data['mean'],
-                          "Interest in Multi-island Trip")
+                          "跳岛行程兴趣")
     save_figure(fig, "03_island_hopping_interest", output_dir)
 
 
@@ -97,15 +97,15 @@ def analyze_focus_issues(df: pd.DataFrame, output_dir: str):
     print("\n[Priorities & Concerns]")
 
     priorities_data = get_multiple_choice_data(df, "tourism_priorities")
-    fig = plot_multiple_choice(priorities_data, "What Do You Value Most in Tourism Activities?")
+    fig = plot_multiple_choice(priorities_data, "选择旅游活动时最重视哪些方面？")
     save_figure(fig, "04_tourism_priorities", output_dir)
 
     concerns_data = get_multiple_choice_data(df, "concerns")
-    fig = plot_multiple_choice(concerns_data, "Main Concerns About Visiting Kat O")
+    fig = plot_multiple_choice(concerns_data, "前往吉澳的主要疑虑")
     save_figure(fig, "04_concerns", output_dir)
 
     pay_data = get_single_choice_data(df, "willingness_to_pay")
-    fig = plot_horizontal_bar(pay_data, "Willingness to Pay for Guide/Dining Services")
+    fig = plot_horizontal_bar(pay_data, "导赏服务或餐饮体验付费意愿")
     save_figure(fig, "04_willingness_to_pay", output_dir)
 
 
@@ -114,7 +114,7 @@ def analyze_pretrip_needs(df: pd.DataFrame, output_dir: str):
     print("\n[Pre-trip Needs]")
 
     guide_data = get_multiple_choice_data(df, "guide_content")
-    fig = plot_multiple_choice(guide_data, "What Content Would You Want in a Travel Guide?")
+    fig = plot_multiple_choice(guide_data, "行前指南最想看到哪些内容？")
     save_figure(fig, "05_guide_content", output_dir)
 
 
@@ -123,7 +123,7 @@ def generate_summary_report(df: pd.DataFrame, output_dir: str):
     print("\n[Summary]")
 
     quality = check_data_quality(df)
-    fig = plot_summary_table(quality, "Survey Data Quality Summary")
+    fig = plot_summary_table(quality, "问卷数据质量概况")
     save_figure(fig, "00_data_quality_summary", output_dir)
 
 
